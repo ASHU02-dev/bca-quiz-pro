@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Leaderboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Top Scores</h1>
+
+<ul id="board"></ul>
+
+<button onclick="location.href='index.html'">Back</button>
+
+</div>
+
+<script>
+
+let board=JSON.parse(localStorage.getItem("leaderboard")||"[]");
+
+let html="";
+
+board.forEach(b=>{
+html+="<li>"+b.name+" : "+b.score+"</li>";
+});
+
+document.getElementById("board").innerHTML=html;
+
+</script>
+
+</body>
+</html>
